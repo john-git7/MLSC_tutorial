@@ -1,0 +1,162 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* Import TailwindCSS */
+@import "tailwindcss";
+
+/* Design System - Custom Properties */
+:root {
+  /* Colors */
+  --color-primary: #ED1D24;        /* Marvel Red */
+  --color-secondary: #202020;      /* Dark Gray/Black */
+  --color-accent: #FFFFFF;         /* White */
+  --color-highlight: #FFD700;      /* Gold */
+  
+  /* Font Families */
+  --font-heading: 'Bebas Neue', 'Oswald', sans-serif;
+  --font-heading-alt: 'Oswald', 'Bebas Neue', sans-serif;
+  --font-body: 'Poppins', 'Inter', sans-serif;
+  --font-body-alt: 'Inter', 'Poppins', sans-serif;
+}
+
+/* Global Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-secondary);
+  color: var(--color-accent);
+}
+
+/* Utility Classes */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-accent { color: var(--color-accent); }
+.text-highlight { color: var(--color-highlight); }
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-accent { background-color: var(--color-accent); }
+.bg-highlight { background-color: var(--color-highlight); }
+
+/* Font Utilities */
+.font-heading { font-family: var(--font-heading); }
+.font-heading-alt { font-family: var(--font-heading-alt); }
+.font-body { font-family: var(--font-body); }
+.font-body-alt { font-family: var(--font-body-alt); }
+
+/* Background Gradients */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+}
+
+.bg-gradient-cosmic {
+  background: linear-gradient(135deg, #000428 0%, #004e92 50%, var(--color-primary) 100%);
+}
+
+/* Comic/MCU Style Effects */
+.comic-shadow {
+  text-shadow: 3px 3px 0px var(--color-secondary), 6px 6px 0px var(--color-primary);
+}
+
+.mcu-glow {
+  box-shadow: 0 0 20px rgba(237, 29, 36, 0.5);
+}
+
+/* Cinematic Animations */
+.arc-reactor-pulse {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+.infinity-glow {
+  animation: infinity-pulse 3s ease-in-out infinite;
+}
+
+.hologram-flicker {
+  animation: hologram 4s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 20px rgba(237, 29, 36, 0.5); }
+  100% { box-shadow: 0 0 40px rgba(237, 29, 36, 0.8), 0 0 60px rgba(237, 29, 36, 0.4); }
+}
+
+@keyframes infinity-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+  }
+  50% { 
+    box-shadow: 0 0 60px rgba(255, 215, 0, 1), 0 0 90px rgba(255, 215, 0, 0.6);
+    text-shadow: 0 0 20px rgba(255, 215, 0, 1);
+  }
+}
+
+@keyframes hologram {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  25% { opacity: 1; transform: scale(1.02); }
+  50% { opacity: 0.9; transform: scale(1); }
+  75% { opacity: 1; transform: scale(0.98); }
+}
+
+@keyframes slideInUp {
+  0% { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Marvel UI Components */
+.stark-panel {
+  background: linear-gradient(135deg, rgba(0, 4, 40, 0.9) 0%, rgba(0, 78, 146, 0.7) 50%, rgba(32, 32, 32, 0.9) 100%);
+  border: 2px solid rgba(0, 200, 255, 0.3);
+  box-shadow: 
+    inset 0 0 20px rgba(0, 200, 255, 0.1),
+    0 0 30px rgba(0, 200, 255, 0.2);
+}
+
+.shield-panel {
+  background: radial-gradient(circle at center, rgba(0, 100, 200, 0.2) 0%, rgba(0, 0, 0, 0.8) 70%);
+  border: 1px solid rgba(0, 150, 255, 0.4);
+}
+
+.comic-panel {
+  background: var(--color-accent);
+  border: 4px solid var(--color-secondary);
+  box-shadow: 
+    8px 8px 0px rgba(237, 29, 36, 0.8),
+    12px 12px 0px var(--color-secondary);
+  transform: rotate(-1deg);
+  transition: transform 0.3s ease;
+}
+
+.comic-panel:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* Cosmic Background */
+.cosmic-bg {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(120, 198, 120, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #000428 0%, #004e92 50%, #000000 100%);
+}
+
+/* Glass Morphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
